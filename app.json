@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "MyAI Pet",
+    "slug": "myai-pet",
+    "scheme": "myaipet",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.example.myaipet" },
+    "android": { "package": "com.example.myaipet" },
+    "plugins": ["expo-router"]
+  }
+}
