@@ -22,7 +22,7 @@ export default function Splash() {
   return (
     <LinearGradient colors={th.gradient} style={ui.center}>
       <Animated.View style={[{ alignItems: 'center', gap: 12 }, style]}>
-        <PetAvatar species={game.pet?.species ?? 'bunny'} color={game.pet?.color ?? '#C9B6FF'} size={180} />
+        <PetAvatar lite species={game.pet?.species ?? 'bunny'} color={game.pet?.color ?? '#C9B6FF'} size={180} />
         <Txt variant="title">MyAI Pet</Txt>
         <Txt variant="small">Your little friend, always happy to see you</Txt>
       </Animated.View>

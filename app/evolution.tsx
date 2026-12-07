@@ -21,7 +21,7 @@ export default function Evolution() {
           </Card>
           {STAGES.map((s) => (
             <Card key={s.id} style={[ui.between, { opacity: level >= s.minLevel ? 1 : 0.55 }]}>
-              <PetAvatar species={pet.species} color={pet.color} stage={s.id} size={90 * s.scale} name={s.name} />
+              <PetAvatar lite species={pet.species} color={pet.color} stage={s.id} size={90 * s.scale} name={s.name} />
               <View style={{ flex: 1 }}><Txt variant="heading">{s.name}{s.id === now.id ? ' ← now' : ''}</Txt><Txt variant="small">Level {s.minLevel}+ · {s.perk}</Txt></View>
             </Card>
           ))}

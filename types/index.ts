@@ -34,7 +34,7 @@ export interface DailyState {
 
 export interface Settings {
   language: 'en' | 'uz'; theme: 'system' | 'light' | 'dark';
-  sounds: boolean; reminders: boolean; cloudAi: boolean;
+  sounds: boolean; reminders: boolean; cloudAi: boolean; pet3d: boolean;
 }
 
 export interface GameState {

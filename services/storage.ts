@@ -5,7 +5,7 @@ import type { GameState, Settings } from '../types';
 export interface Save { state: GameState; revision: number; dirty: boolean }
 export interface Prefs { onboarded: boolean; guest: boolean; settings: Settings }
 
-export const defaultPrefs: Prefs = { onboarded: false, guest: false, settings: { language: 'en', theme: 'system', sounds: true, reminders: false, cloudAi: true } };
+export const defaultPrefs: Prefs = { onboarded: false, guest: false, settings: { language: 'en', theme: 'system', sounds: true, reminders: false, cloudAi: true, pet3d: true } };
 const saveKey = (owner: string) => `myaipet:save:${owner}`;
 const PREFS = 'myaipet:prefs';
 

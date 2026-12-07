@@ -1,11 +1,14 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { useEffect } from 'react';
+import { Component, useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import { Platform } from 'react-native';
 import { itemById } from '../features/game/catalog';
+import { useGame } from '../hooks/useGame';
+import { Pet3D } from './Pet3D';
+import type { PetProps } from './petProps';
 import type { CareAction, GameState, Mood, Species } from '../types';
 
-interface Props { species: Species; color: string; mood?: Mood; size?: number; equipped?: GameState['equipped']; stage?: string; reaction?: { action: CareAction; id: number } | null; onPress?: () => void; name?: string }
 
 const REACTION_EMOJI: Record<CareAction, string> = { feed: '🍪', play: '🎵', clean: '🫧', sleep: '💤', cuddle: '💗' };
 
@@ -13,7 +16,7 @@ const REACTION_EMOJI: Record<CareAction, string> = { feed: '🍪', play: '🎵',
  * 2.5D pet drawn with native views (gradients give volume). This is the fallback renderer;
  * a 3D model renderer can replace it behind the same props (see assets/3d/README.md).
  */
-export function PetAvatar({ species, color, mood = 'happy', size = 200, equipped = {}, stage = 'teen', reaction, onPress, name = 'Your pet' }: Props) {
+export function PetAvatar2D({ species, color, mood = 'happy', size = 200, equipped = {}, stage = 'teen', reaction, onPress, name = 'Your pet' }: PetProps) {
   const still = useReducedMotion();
   const bob = useSharedValue(0);
   const squash = useSharedValue(1);
@@ -70,3 +73,21 @@ export function PetAvatar({ species, color, mood = 'happy', size = 200, equipped
   );
 }
 const s = StyleSheet.create({ shine: { backgroundColor: '#FFFFFF', borderRadius: 99 }, item: { textAlign: 'center' } });
+
+/** Chooses the 3D renderer when available and enabled; falls back to the 2.5D renderer. */
+export function PetAvatar(props: PetProps) {
+  const on = useGame().prefs.settings.pet3d;
+  const [failed, setFailed] = useState(false);
+  if (Platform.OS === 'web' || !on || failed || props.lite) return <PetAvatar2D {...props} />;
+  return <Pet3DGuard {...props} onFail={() => setFailed(true)} />;
+}
+
+class Guard extends Component<{ onFail: () => void; children: ReactNode }, { bad: boolean }> {
+  state = { bad: false };
+  static getDerivedStateFromError() { return { bad: true }; }
+  componentDidCatch() { this.props.onFail(); }
+  render() { return this.state.bad ? null : this.props.children; }
+}
+function Pet3DGuard(props: PetProps & { onFail: () => void }) {
+  return <Guard onFail={props.onFail}><Pet3D {...props} /></Guard>;
+}

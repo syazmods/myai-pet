@@ -17,9 +17,14 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - run: npm run setup
       - run: npm test
+      - run: npx tsc --noEmit
+        continue-on-error: true
       - run: npx expo prebuild --platform android --no-install
       - run: ./gradlew assembleRelease
         working-directory: android
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
       - run: cp android/app/build/outputs/apk/release/app-release.apk MyAI-Pet.apk
       - run: gh release create "apk-${{ github.run_number }}" MyAI-Pet.apk --title "MyAI Pet APK ${{ github.run_number }}" --notes "Test build"
         env: { GH_TOKEN: "${{ github.token }}" }

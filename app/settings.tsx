@@ -61,6 +61,7 @@ export default function SettingsScreen() {
       </Card>
       <Card>
         {toggle('Sounds', settings.sounds, (sounds) => setSettings({ sounds }))}
+        {toggle('3D pet', settings.pet3d, (pet3d) => setSettings({ pet3d }))}
         {toggle('Daily reminder', settings.reminders, (reminders) => { setDailyReminder(reminders, game.pet?.name ?? 'Your pet').then(() => setSettings({ reminders })).catch((e) => notify(e.message)); })}
         <Txt variant="small">Notification: one friendly reminder at 18:00.</Txt>
       </Card>

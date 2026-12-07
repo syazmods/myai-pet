@@ -4,7 +4,7 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "setup": "npm install && npx expo install expo-router react react-dom react-native react-native-safe-area-context react-native-screens expo-linking expo-constants expo-status-bar react-native-reanimated react-native-worklets lottie-react-native expo-linear-gradient expo-network expo-audio expo-notifications @react-native-async-storage/async-storage @supabase/supabase-js react-native-url-polyfill && npx expo install --dev typescript @types/react tsx @types/node",
+    "setup": "npm install && npm install three@0.166.1 && npx expo install expo-router react react-dom react-native react-native-safe-area-context react-native-screens expo-linking expo-constants expo-status-bar react-native-reanimated react-native-worklets lottie-react-native expo-linear-gradient expo-network expo-audio expo-gl expo-notifications @react-native-async-storage/async-storage @supabase/supabase-js react-native-url-polyfill && npx expo install --dev typescript @types/react tsx @types/node && npm install --save-dev @types/three@0.166.1",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",

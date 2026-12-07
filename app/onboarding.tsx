@@ -24,7 +24,7 @@ export default function Onboarding() {
     <Screen>
       <Animated.View key={i} entering={FadeInRight}>
         <Card style={{ alignItems: 'center', paddingVertical: 32 }}>
-          <PetAvatar species={slide.species} color={slide.color} size={210} />
+          <PetAvatar lite species={slide.species} color={slide.color} size={210} />
           <Txt variant="title" center>{slide.title}</Txt>
           <Txt center>{slide.body}</Txt>
         </Card>
